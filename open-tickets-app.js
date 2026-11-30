@@ -61,6 +61,13 @@ function orderEmployees(employees, roster) {
   return blocks;
 }
 
+const MUTED_STATES = new Set(['on hold', 'pending']);
+
+function stateClass(state) {
+  const s = String(state || '').trim().toLowerCase();
+  return MUTED_STATES.has(s) ? '' : ' state-hot';
+}
+
 function ticketRows(tickets) {
   if (!tickets.length) {
     return '<div class="empty-slot">无未关单</div>';
@@ -71,10 +78,11 @@ function ticketRows(tickets) {
       const num = t.snow_url
         ? `<a href="${esc(t.snow_url)}" target="_blank" rel="noopener">${esc(t.ticket_number)}</a>`
         : esc(t.ticket_number);
+      const stCls = stateClass(t.state);
       return `<tr>
-        <td class="${typCls}" style="width:36px">${TYPE_LABEL[t.ticket_type] || ''}</td>
-        <td style="width:92px">${num}</td>
-        <td style="width:72px;white-space:nowrap">${esc(t.state)}</td>
+        <td class="${typCls}" style="width:40px">${TYPE_LABEL[t.ticket_type] || ''}</td>
+        <td style="width:96px">${num}</td>
+        <td class="state${stCls}" style="width:80px;white-space:nowrap">${esc(t.state)}</td>
         <td style="width:76px;white-space:nowrap">${esc(t.created_at)}</td>
         <td class="desc" title="${esc(t.short_description || '')}">${esc(t.short_description || '')}</td>
       </tr>`;
@@ -87,10 +95,7 @@ function personCard(emp) {
   const inc = emp.open_incident_count || 0;
   const task = emp.open_task_count || 0;
   const total = emp.open_total || 0;
-  const chips =
-    total === 0
-      ? '<span class="chip zero">0</span>'
-      : `<span class="chip inc">${inc}I</span><span class="chip task">${task}T</span>`;
+  const chips = `<span class="chip inc">INC-${inc}</span><span class="chip task">TASK-${task}</span>`;
   const search = `${emp.employee_name} ${(emp.tickets || []).map((t) => t.ticket_number).join(' ')}`.toLowerCase();
   return `<article class="person-card${total ? ' has-tickets' : ''}" data-total="${total}" data-search="${esc(search)}">
     <div class="head">

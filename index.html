@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>团队未关工单</title>
-<script src="open-tickets-app.js?v=5" defer></script>
+<script src="open-tickets-app.js?v=6" defer></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -67,6 +67,30 @@
     color: #fff;
     border-color: #0f766e;
   }
+  .refresh-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 8px;
+  }
+  .refresh-status {
+    font-size: 12px;
+    color: #b45309;
+    max-width: 220px;
+  }
+  .btn-refresh {
+    border: 1px solid #0f766e;
+    background: #0f766e;
+    color: #fff;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-refresh:hover:not(:disabled) { background: #0d9488; border-color: #0d9488; }
+  .btn-refresh:disabled { opacity: 0.55; cursor: wait; }
   .site-block { margin-bottom: 14px; }
   .site-title {
     font-size: 13px;
@@ -192,6 +216,10 @@
       <span style="color:#64748b">每行</span>
       <button type="button" id="btnCols3" class="">3 列</button>
       <button type="button" id="btnCols4" class="active">4 列</button>
+    </div>
+    <div class="refresh-wrap">
+      <span class="refresh-status" id="refreshStatus" hidden></span>
+      <button type="button" class="btn-refresh" id="btnRefresh" title="从 Databricks 拉取最新并发布（需本机服务与密码）">更新数据</button>
     </div>
   </div>
   <div id="errorBox" class="err" style="display:none"></div>

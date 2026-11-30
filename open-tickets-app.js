@@ -1,5 +1,9 @@
 const TYPE_LABEL = { incident: 'INC', task: 'Task' };
 const COLS_KEY = 'openTicketsGridCols';
+const REFRESH_API_BASE = 'http://127.0.0.1:8090';
+let refreshPollTimer = null;
+let uiBound = false;
+let lastUpdatedAt = '';
 
 async function loadJson(name) {
   const r = await fetch(`${name}?` + Date.now());
@@ -171,30 +175,161 @@ function setCols(n) {
   if (b4) b4.classList.toggle('active', n === 4);
 }
 
+async function fetchPageData() {
+  const [data, roster, rosterIndex] = await Promise.all([
+    loadJson('open_tickets.json'),
+    loadJson('dashboard-roster.json').catch(() => ({ sites: [] })),
+    loadJson('roster-employee-index.json').catch(() => ({ roster_name_to_id: {} })),
+  ]);
+  return { data, roster, rosterIndex };
+}
+
+function renderPage({ data, roster, rosterIndex }) {
+  lastUpdatedAt = data.updated_at || '';
+  summarize(data);
+  const blocks = orderEmployees(data.employees || [], roster, rosterIndex);
+  const cols = Number(localStorage.getItem(COLS_KEY)) === 3 ? 3 : 4;
+  const content = el('content');
+  if (!content) throw new Error('页面结构异常，请强刷缓存 (Ctrl+F5)');
+  content.innerHTML = renderBlocks(blocks, cols);
+  setCols(cols);
+  applyFilters();
+  const box = el('errorBox');
+  if (box) {
+    box.style.display = 'none';
+    box.textContent = '';
+  }
+}
+
+function bindUiOnce() {
+  if (uiBound) return;
+  uiBound = true;
+  const searchBox = el('searchBox');
+  if (searchBox) searchBox.addEventListener('input', applyFilters);
+  const hideEmptyEl = el('hideEmpty');
+  if (hideEmptyEl) hideEmptyEl.addEventListener('change', applyFilters);
+  const b3 = el('btnCols3');
+  const b4 = el('btnCols4');
+  if (b3) b3.addEventListener('click', () => setCols(3));
+  if (b4) b4.addEventListener('click', () => setCols(4));
+  const btnRefresh = el('btnRefresh');
+  if (btnRefresh) btnRefresh.addEventListener('click', () => { startManualRefresh(); });
+}
+
+function setRefreshStatus(text) {
+  const node = el('refreshStatus');
+  if (!node) return;
+  if (text) {
+    node.hidden = false;
+    node.textContent = text;
+  } else {
+    node.hidden = true;
+    node.textContent = '';
+  }
+}
+
+function setRefreshBusy(busy) {
+  const btn = el('btnRefresh');
+  if (btn) btn.disabled = busy;
+}
+
+function askRefreshPassword() {
+  return window.prompt('请输入密码以更新未关工单数据：');
+}
+
+async function postOpenTicketsRefresh(password) {
+  return fetch(`${REFRESH_API_BASE}/api/open-tickets/refresh`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ password }),
+  });
+}
+
+async function pollOpenTicketsRefresh() {
+  try {
+    const resp = await fetch(`${REFRESH_API_BASE}/api/open-tickets/refresh?${Date.now()}`);
+    if (!resp.ok) return;
+    const data = await resp.json();
+    if (data.running) {
+      const sec = data.elapsed_sec || 0;
+      const eta = sec >= 300 ? '（Databricks 较慢，最多约 15 分钟）' : '（预计 3–10 分钟）';
+      setRefreshStatus(`正在查询并推送… ${sec}s${eta}`);
+      return;
+    }
+    clearInterval(refreshPollTimer);
+    refreshPollTimer = null;
+    setRefreshBusy(false);
+    if (data.exit_code === 0) {
+      setRefreshStatus('已推送，正在拉取最新页面数据…');
+      await waitForPublishedData();
+      setRefreshStatus('');
+    } else if (data.exit_code != null) {
+      setRefreshStatus('更新失败，请查看本机日志');
+    }
+  } catch {
+    /* keep polling while job may still run */
+  }
+}
+
+async function waitForPublishedData() {
+  const prev = lastUpdatedAt;
+  for (let i = 0; i < 40; i += 1) {
+    await new Promise((r) => setTimeout(r, 3000));
+    try {
+      const data = await loadJson('open_tickets.json');
+      if (data.updated_at && data.updated_at !== prev) {
+        const ctx = await fetchPageData();
+        renderPage(ctx);
+        return;
+      }
+    } catch {
+      /* retry */
+    }
+  }
+  const ctx = await fetchPageData();
+  renderPage(ctx);
+}
+
+async function startManualRefresh() {
+  const password = askRefreshPassword();
+  if (password === null) return;
+
+  setRefreshBusy(true);
+  setRefreshStatus('正在连接本机 Mac…');
+
+  try {
+    const resp = await postOpenTicketsRefresh(password);
+    const data = await resp.json().catch(() => ({}));
+    if (resp.status === 401) {
+      setRefreshStatus('密码错误');
+      setRefreshBusy(false);
+      return;
+    }
+    if (resp.status === 409) {
+      setRefreshStatus('已有更新任务在跑');
+    } else if (!resp.ok || !data.ok) {
+      setRefreshStatus(data.error || '无法启动更新');
+      setRefreshBusy(false);
+      return;
+    } else {
+      setRefreshStatus('任务已启动…');
+    }
+    if (refreshPollTimer) clearInterval(refreshPollTimer);
+    refreshPollTimer = setInterval(pollOpenTicketsRefresh, 3000);
+    pollOpenTicketsRefresh();
+  } catch {
+    setRefreshBusy(false);
+    setRefreshStatus('');
+    window.alert(
+      '无法连接本机更新服务。\n\n请确认：\n1. Mac 已开机且未睡眠\n2. serve_dashboard（8090）在运行\n\n若你就在本机，可先打开 http://127.0.0.1:8090/ 再试。'
+    );
+  }
+}
+
 async function main() {
   try {
-    const [data, roster, rosterIndex] = await Promise.all([
-      loadJson('open_tickets.json'),
-      loadJson('dashboard-roster.json').catch(() => ({ sites: [] })),
-      loadJson('roster-employee-index.json').catch(() => ({ roster_name_to_id: {} })),
-    ]);
-    summarize(data);
-    const blocks = orderEmployees(data.employees || [], roster, rosterIndex);
-    const cols = Number(localStorage.getItem(COLS_KEY)) === 3 ? 3 : 4;
-    const content = el('content');
-    if (!content) throw new Error('页面结构异常，请强刷缓存 (Ctrl+F5)');
-    content.innerHTML = renderBlocks(blocks, cols);
-    setCols(cols);
-
-    const searchBox = el('searchBox');
-    if (searchBox) searchBox.addEventListener('input', applyFilters);
-    const hideEmptyEl = el('hideEmpty');
-    if (hideEmptyEl) hideEmptyEl.addEventListener('change', applyFilters);
-    const b3 = el('btnCols3');
-    const b4 = el('btnCols4');
-    if (b3) b3.addEventListener('click', () => setCols(3));
-    if (b4) b4.addEventListener('click', () => setCols(4));
-    applyFilters();
+    bindUiOnce();
+    renderPage(await fetchPageData());
   } catch (e) {
     const box = el('errorBox');
     if (box) {

@@ -305,10 +305,15 @@ async function startManualRefresh() {
       setRefreshBusy(false);
       return;
     }
+    if (resp.status === 404) {
+      setRefreshStatus('本机 8090 服务过旧，需重启 serve_dashboard');
+      setRefreshBusy(false);
+      return;
+    }
     if (resp.status === 409) {
       setRefreshStatus('已有更新任务在跑');
     } else if (!resp.ok || !data.ok) {
-      setRefreshStatus(data.error || '无法启动更新');
+      setRefreshStatus(data.error || `无法启动更新 (HTTP ${resp.status})`);
       setRefreshBusy(false);
       return;
     } else {

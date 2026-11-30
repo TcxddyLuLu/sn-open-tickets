@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30 11:34",
-  "total_open": 41,
+  "updated_at": "2026-11-30 14:52",
+  "total_open": 31,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -34,12 +34,12 @@
       "open_total": 2,
       "tickets": [
         {
-          "ticket_number": "INC9177382",
+          "ticket_number": "INC9184924",
           "ticket_type": "incident",
           "state": "Work In Progress",
-          "created_at": "2026-11-27 05:53",
-          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-9F-Zoom Cart : Zoom room is offline",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9177382"
+          "created_at": "2026-11-30 03:13",
+          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-5F-DRIBBLE (CHN.SH.GCHQ.YJL.5F.DRIBBLE(7)) : Con",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184924"
         },
         {
           "ticket_number": "TASK4992347",
@@ -251,17 +251,9 @@
       "employee_id": "ALan2",
       "employee_name": "Andy Lan",
       "open_incident_count": 0,
-      "open_task_count": 3,
-      "open_total": 3,
+      "open_task_count": 2,
+      "open_total": 2,
       "tickets": [
-        {
-          "ticket_number": "TASK4905264",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-09-07 14:27",
-          "short_description": "Source Request Items #customer_dependency",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4905264"
-        },
         {
           "ticket_number": "TASK4905976",
           "ticket_type": "task",
@@ -316,60 +308,18 @@
     {
       "employee_id": "LXIAN2",
       "employee_name": "liang Xiang",
-      "open_incident_count": 4,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 4,
-      "tickets": [
-        {
-          "ticket_number": "INC9184730",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 02:23",
-          "short_description": "#GC #Printing #Label Printer #Print quality poor",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184730"
-        },
-        {
-          "ticket_number": "INC9184733",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 02:25",
-          "short_description": "#GC #CLC Device #TC8000 #scanning error",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184733"
-        },
-        {
-          "ticket_number": "INC9184738",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 02:27",
-          "short_description": "#GC #CLC Device #VC5090 #Unable to sign in application",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184738"
-        },
-        {
-          "ticket_number": "INC9184742",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 02:29",
-          "short_description": "#GC #Printing #A4 Printer #Unable to print",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184742"
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "JQIANG",
       "employee_name": "Freddie Qiang",
       "open_incident_count": 0,
-      "open_task_count": 1,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "TASK4992356",
-          "ticket_type": "task",
-          "state": "Work in Progress",
-          "created_at": "2026-11-30 02:18",
-          "short_description": "CLC Local Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992356"
-        }
-      ]
+      "open_task_count": 0,
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "HZhu8",
@@ -454,9 +404,9 @@
     {
       "employee_id": "HZh8",
       "employee_name": "Hooxi Zhu",
-      "open_incident_count": 3,
+      "open_incident_count": 2,
       "open_task_count": 3,
-      "open_total": 6,
+      "open_total": 5,
       "tickets": [
         {
           "ticket_number": "INC9167725",
@@ -465,14 +415,6 @@
           "created_at": "2026-11-24 07:50",
           "short_description": "#GC #Hardware#Meeting Room Display#Unable to Display",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9167725"
-        },
-        {
-          "ticket_number": "INC9174894",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-26 09:32",
-          "short_description": "#GC #Printer #Printer Issue #Unable to select nike printer",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9174894"
         },
         {
           "ticket_number": "INC9184773",
@@ -512,8 +454,8 @@
       "employee_id": "PZh105",
       "employee_name": "Peter Zhang",
       "open_incident_count": 0,
-      "open_task_count": 12,
-      "open_total": 12,
+      "open_task_count": 9,
+      "open_total": 9,
       "tickets": [
         {
           "ticket_number": "TASK4941854",
@@ -530,14 +472,6 @@
           "created_at": "2026-11-03 02:09",
           "short_description": "New Hire Standard IT Asset",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4965819"
-        },
-        {
-          "ticket_number": "TASK4974764",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-11 08:39",
-          "short_description": "New Hire Standard IT Asset",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4974764"
         },
         {
           "ticket_number": "TASK4986020",
@@ -578,22 +512,6 @@
           "created_at": "2026-11-24 07:49",
           "short_description": "New Hire Standard IT Asset",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4987520"
-        },
-        {
-          "ticket_number": "TASK4991065",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-27 01:53",
-          "short_description": "New Hire Standard IT Asset",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4991065"
-        },
-        {
-          "ticket_number": "TASK4991124",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-27 03:05",
-          "short_description": "New Hire Standard IT Asset",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4991124"
         },
         {
           "ticket_number": "TASK4992370",

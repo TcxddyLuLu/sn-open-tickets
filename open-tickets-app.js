@@ -37,27 +37,51 @@ function summarize(data) {
   set('updatedLine', `更新 ${data.updated_at || '—'} CST`);
 }
 
-function orderEmployees(employees, roster) {
-  const byName = new Map(employees.map((e) => [e.employee_name, e]));
-  const used = new Set();
-  const blocks = [];
-  if (roster?.sites?.length) {
-    for (const site of roster.sites) {
-      const list = [];
-      for (const raw of site.members || []) {
-        const name = String(raw || '').trim();
-        const emp = byName.get(name);
-        if (emp) {
-          list.push(emp);
-          used.add(emp.employee_name);
-        }
-      }
-      if (list.length) blocks.push({ site: site.name, employees: list });
-    }
+function emptyEmployee(rosterName, employeeId) {
+  return {
+    employee_id: employeeId || rosterName,
+    employee_name: rosterName,
+    open_incident_count: 0,
+    open_task_count: 0,
+    open_total: 0,
+    tickets: [],
+  };
+}
+
+function sortByOpenFirst(list) {
+  const withOpen = [];
+  const noOpen = [];
+  for (const emp of list) {
+    if ((emp.open_total || 0) > 0) withOpen.push(emp);
+    else noOpen.push(emp);
   }
-  const leftovers = employees.filter((e) => !used.has(e.employee_name));
-  if (leftovers.length) blocks.push({ site: '其他', employees: leftovers });
-  if (!blocks.length) blocks.push({ site: '全部', employees });
+  return withOpen.concat(noOpen);
+}
+
+function orderEmployees(employees, roster, rosterIndex) {
+  const byId = new Map(employees.map((e) => [e.employee_id, e]));
+  const nameToId = rosterIndex?.roster_name_to_id || {};
+  const blocks = [];
+
+  const sites = roster?.sites?.length ? roster.sites : [];
+  for (const site of sites) {
+    const list = [];
+    for (const raw of site.members || []) {
+      const rosterName = String(raw || '').trim();
+      if (!rosterName) continue;
+      const eid = nameToId[rosterName];
+      const rawEmp = (eid && byId.get(eid)) || byId.get(rosterName);
+      const emp = rawEmp
+        ? { ...rawEmp, employee_name: rosterName }
+        : emptyEmployee(rosterName, eid);
+      list.push(emp);
+    }
+    blocks.push({ site: site.name, employees: sortByOpenFirst(list) });
+  }
+
+  if (!blocks.length) {
+    blocks.push({ site: '全部', employees: sortByOpenFirst(employees) });
+  }
   return blocks;
 }
 
@@ -149,12 +173,13 @@ function setCols(n) {
 
 async function main() {
   try {
-    const [data, roster] = await Promise.all([
+    const [data, roster, rosterIndex] = await Promise.all([
       loadJson('open_tickets.json'),
       loadJson('dashboard-roster.json').catch(() => ({ sites: [] })),
+      loadJson('roster-employee-index.json').catch(() => ({ roster_name_to_id: {} })),
     ]);
     summarize(data);
-    const blocks = orderEmployees(data.employees || [], roster);
+    const blocks = orderEmployees(data.employees || [], roster, rosterIndex);
     const cols = Number(localStorage.getItem(COLS_KEY)) === 3 ? 3 : 4;
     const content = el('content');
     if (!content) throw new Error('页面结构异常，请强刷缓存 (Ctrl+F5)');

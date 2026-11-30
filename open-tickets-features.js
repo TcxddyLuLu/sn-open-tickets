@@ -1,6 +1,5 @@
-/* Flat table: every open ticket visible (grouped by site / person). */
-
 const TYPE_LABEL = { incident: 'INC', task: 'Task' };
+const COLS_KEY = 'openTicketsGridCols';
 
 async function loadJson(name) {
   const r = await fetch(`${name}?` + Date.now());
@@ -34,7 +33,6 @@ function orderEmployees(employees, roster) {
   const byName = new Map(employees.map((e) => [e.employee_name, e]));
   const used = new Set();
   const blocks = [];
-
   if (roster?.sites?.length) {
     for (const site of roster.sites) {
       const list = [];
@@ -42,155 +40,94 @@ function orderEmployees(employees, roster) {
         const name = String(raw || '').trim();
         const emp = byName.get(name);
         if (emp) {
-          list.push({ ...emp, site: site.name });
+          list.push(emp);
           used.add(emp.employee_name);
         }
       }
       if (list.length) blocks.push({ site: site.name, employees: list });
     }
   }
-  const leftovers = employees
-    .filter((e) => !used.has(e.employee_name))
-    .map((e) => ({ ...e, site: '其他' }));
+  const leftovers = employees.filter((e) => !used.has(e.employee_name));
   if (leftovers.length) blocks.push({ site: '其他', employees: leftovers });
-  if (!blocks.length) {
-    return [{ site: '全部', employees: employees.map((e) => ({ ...e, site: '' })) }];
-  }
+  if (!blocks.length) blocks.push({ site: '全部', employees });
   return blocks;
 }
 
-function buildFlatRows(blocks, compactSite) {
-  const rows = [];
-  for (const block of blocks) {
-    if (!compactSite) {
-      rows.push({ kind: 'site', site: block.site, search: block.site });
-    }
-    for (const emp of block.employees) {
-      const total = emp.open_total || 0;
-      const tickets = emp.tickets || [];
-      const searchBase = `${block.site} ${emp.employee_name}`.toLowerCase();
-      if (tickets.length === 0) {
-        rows.push({
-          kind: 'ticket',
-          site: block.site,
-          employee_name: emp.employee_name,
-          total,
-          ticket_number: '',
-          ticket_type: '',
-          state: '',
-          created_at: '',
-          short_description: total ? '' : '—',
-          snow_url: '',
-          search: searchBase,
-          emptyPerson: true,
-        });
-        continue;
-      }
-      tickets.forEach((t, i) => {
-        const desc = t.short_description || '';
-        rows.push({
-          kind: 'ticket',
-          site: block.site,
-          employee_name: i === 0 ? emp.employee_name : '',
-          employee_name_full: emp.employee_name,
-          showName: i === 0,
-          total,
-          ...t,
-          search: `${searchBase} ${t.ticket_number || ''} ${desc}`.toLowerCase(),
-          emptyPerson: false,
-        });
-      });
-    }
+function ticketRows(tickets) {
+  if (!tickets.length) {
+    return '<div class="empty-slot">无未关单</div>';
   }
-  return rows;
-}
-
-function renderTable(rows) {
-  const body = rows
-    .map((r) => {
-      if (r.kind === 'site') {
-        return `<tr class="site-row" data-search="${esc(r.search)}"><td colspan="7">${esc(r.site)}</td></tr>`;
-      }
-      const cls = [
-        'ticket-row',
-        r.emptyPerson ? 'zero-person' : '',
-      ]
-        .filter(Boolean)
-        .join(' ');
-      const num = r.snow_url
-        ? `<a href="${esc(r.snow_url)}" target="_blank" rel="noopener">${esc(r.ticket_number)}</a>`
-        : esc(r.ticket_number || (r.emptyPerson ? '' : ''));
-      const typCls = r.ticket_type === 'incident' ? 'type-inc' : r.ticket_type === 'task' ? 'type-task' : '';
-      const nameCell = r.showName === false
-        ? ''
-        : r.employee_name
-          ? `${esc(r.employee_name)}${r.total ? ` <span style="font-weight:400;color:#64748b">(${r.total})</span>` : ''}`
-          : r.employee_name_full
-            ? esc(r.employee_name_full)
-            : '';
-      return `<tr class="${cls}" data-search="${esc(r.search)}" data-total="${r.total || 0}" data-name="${esc(r.employee_name_full || r.employee_name || '')}">
-        <td class="col-site">${esc(r.site)}</td>
-        <td class="col-name">${nameCell}</td>
-        <td class="col-num">${num}</td>
-        <td class="col-type ${typCls}">${TYPE_LABEL[r.ticket_type] || esc(r.ticket_type)}</td>
-        <td class="col-state">${esc(r.state)}</td>
-        <td class="col-time">${esc(r.created_at)}</td>
-        <td class="col-desc" title="${esc(r.short_description || '')}">${esc(r.short_description || '')}</td>
+  const rows = tickets
+    .map((t) => {
+      const typCls = t.ticket_type === 'incident' ? 't-inc' : 't-task';
+      const num = t.snow_url
+        ? `<a href="${esc(t.snow_url)}" target="_blank" rel="noopener">${esc(t.ticket_number)}</a>`
+        : esc(t.ticket_number);
+      return `<tr>
+        <td class="${typCls}" style="width:36px">${TYPE_LABEL[t.ticket_type] || ''}</td>
+        <td style="width:92px">${num}</td>
+        <td style="width:72px;white-space:nowrap">${esc(t.state)}</td>
+        <td style="width:76px;white-space:nowrap">${esc(t.created_at)}</td>
+        <td class="desc" title="${esc(t.short_description || '')}">${esc(t.short_description || '')}</td>
       </tr>`;
     })
     .join('');
-
-  return `<table class="master">
-    <thead>
-      <tr>
-        <th class="col-site">站点</th>
-        <th class="col-name">姓名</th>
-        <th class="col-num">单号</th>
-        <th class="col-type">类型</th>
-        <th class="col-state">状态</th>
-        <th class="col-time">创建时间</th>
-        <th class="col-desc">描述</th>
-      </tr>
-    </thead>
-    <tbody>${body}</tbody>
-  </table>`;
+  return `<div class="ticket-list"><table><tbody>${rows}</tbody></table></div>`;
 }
 
-let filterBound = false;
+function personCard(emp) {
+  const inc = emp.open_incident_count || 0;
+  const task = emp.open_task_count || 0;
+  const total = emp.open_total || 0;
+  const chips =
+    total === 0
+      ? '<span class="chip zero">0</span>'
+      : `<span class="chip inc">${inc}I</span><span class="chip task">${task}T</span>`;
+  const search = `${emp.employee_name} ${(emp.tickets || []).map((t) => t.ticket_number).join(' ')}`.toLowerCase();
+  return `<article class="person-card${total ? ' has-tickets' : ''}" data-total="${total}" data-search="${esc(search)}">
+    <div class="head">
+      <div class="name" title="${esc(emp.employee_name)}">${esc(emp.employee_name)}</div>
+      <div class="counts">${chips}</div>
+    </div>
+    ${ticketRows(emp.tickets || [])}
+  </article>`;
+}
 
-function bindFilters(rerender) {
-  const search = document.getElementById('searchBox');
-  const hideEmpty = document.getElementById('hideEmpty');
-  const compactSite = document.getElementById('compactSite');
+function renderBlocks(blocks, cols) {
+  return blocks
+    .map((b) => {
+      const cards = b.employees.map((e) => personCard(e)).join('');
+      return `<section class="site-block">
+        <div class="site-title">${esc(b.site)}</div>
+        <div class="person-grid cols-${cols}">${cards}</div>
+      </section>`;
+    })
+    .join('');
+}
 
-  function applyRowVisibility() {
-    const q = (search.value || '').trim().toLowerCase();
-    const hideZero = hideEmpty.checked;
-    document.querySelectorAll('tbody tr.ticket-row').forEach((tr) => {
-      const total = Number(tr.dataset.total || 0);
-      const matchSearch = !q || (tr.dataset.search || '').includes(q);
-      const okEmpty = !hideZero || total > 0;
-      tr.style.display = matchSearch && okEmpty ? '' : 'none';
-    });
-    document.querySelectorAll('tbody tr.site-row').forEach((tr) => {
-      const matchSearch = !q || (tr.dataset.search || '').includes(q);
-      let anyVisible = false;
-      let el = tr.nextElementSibling;
-      while (el && !el.classList.contains('site-row')) {
-        if (el.classList.contains('ticket-row') && el.style.display !== 'none') anyVisible = true;
-        el = el.nextElementSibling;
-      }
-      tr.style.display = matchSearch && (anyVisible || !hideZero) ? '' : 'none';
-    });
-  }
+function applyFilters() {
+  const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+  const hideEmpty = document.getElementById('hideEmpty').checked;
+  document.querySelectorAll('.person-card').forEach((card) => {
+    const total = Number(card.dataset.total || 0);
+    const match = !q || (card.dataset.search || '').includes(q);
+    const show = match && (!hideEmpty || total > 0);
+    card.style.display = show ? '' : 'none';
+  });
+  document.querySelectorAll('.site-block').forEach((block) => {
+    const visible = [...block.querySelectorAll('.person-card')].some((c) => c.style.display !== 'none');
+    block.style.display = visible ? '' : 'none';
+  });
+}
 
-  if (!filterBound) {
-    search.addEventListener('input', applyRowVisibility);
-    hideEmpty.addEventListener('change', applyRowVisibility);
-    compactSite.addEventListener('change', () => rerender());
-    filterBound = true;
-  }
-  applyRowVisibility();
+function setCols(n) {
+  localStorage.setItem(COLS_KEY, String(n));
+  document.querySelectorAll('.person-grid').forEach((g) => {
+    g.classList.remove('cols-3', 'cols-4');
+    g.classList.add(n === 3 ? 'cols-3' : 'cols-4');
+  });
+  document.getElementById('btnCols3').classList.toggle('active', n === 3);
+  document.getElementById('btnCols4').classList.toggle('active', n === 4);
 }
 
 async function main() {
@@ -201,16 +138,15 @@ async function main() {
     ]);
     summarize(data);
     const blocks = orderEmployees(data.employees || [], roster);
-    let rowsCache = [];
+  const cols = Number(localStorage.getItem(COLS_KEY)) === 3 ? 3 : 4;
+    document.getElementById('content').innerHTML = renderBlocks(blocks, cols);
+    setCols(cols);
 
-    const rerender = () => {
-      const compact = document.getElementById('compactSite').checked;
-      rowsCache = buildFlatRows(blocks, compact);
-      document.getElementById('tableWrap').innerHTML = renderTable(rowsCache);
-      bindFilters(rerender);
-    };
-
-    rerender();
+    document.getElementById('searchBox').addEventListener('input', applyFilters);
+    document.getElementById('hideEmpty').addEventListener('change', applyFilters);
+    document.getElementById('btnCols3').addEventListener('click', () => setCols(3));
+    document.getElementById('btnCols4').addEventListener('click', () => setCols(4));
+    applyFilters();
   } catch (e) {
     const box = document.getElementById('errorBox');
     box.style.display = 'block';

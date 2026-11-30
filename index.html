@@ -9,125 +9,161 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Microsoft YaHei', sans-serif;
-    background: #e8ecef;
+    background: #e2e8f0;
     color: #1e293b;
     font-size: 12px;
     line-height: 1.35;
+    padding: 10px;
   }
   .top {
-    position: sticky;
-    top: 0;
-    z-index: 20;
     background: #0f766e;
     color: #fff;
-    padding: 8px 12px;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 16px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.15);
+    gap: 10px 18px;
   }
-  .top h1 { font-size: 15px; font-weight: 700; white-space: nowrap; }
-  .top .stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    font-size: 12px;
-    opacity: .95;
-  }
-  .top .stats span { white-space: nowrap; }
-  .top .stats b { font-size: 14px; margin-left: 3px; }
-  .top .updated { margin-left: auto; font-size: 11px; opacity: .85; }
+  .top h1 { font-size: 16px; font-weight: 700; }
+  .top .stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; }
+  .top .stats b { font-size: 15px; margin-left: 4px; }
+  .top .updated { margin-left: auto; font-size: 11px; opacity: .88; }
   .toolbar {
-    position: sticky;
-    top: 40px;
-    z-index: 15;
-    background: #f8fafc;
-    border-bottom: 1px solid #cbd5e1;
-    padding: 6px 12px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    border: 1px solid #cbd5e1;
   }
   .toolbar input[type="search"] {
-    width: 220px;
-    max-width: 40vw;
-    padding: 4px 8px;
+    width: 200px;
+    padding: 5px 8px;
     border: 1px solid #94a3b8;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 12px;
   }
-  .toolbar label { font-size: 12px; cursor: pointer; user-select: none; }
-  .table-wrap {
-    overflow: auto;
-    max-height: calc(100vh - 72px);
+  .toolbar label { cursor: pointer; user-select: none; }
+  .cols-btn {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .cols-btn button {
+    border: 1px solid #94a3b8;
+    background: #f8fafc;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .cols-btn button.active {
+    background: #0f766e;
+    color: #fff;
+    border-color: #0f766e;
+  }
+  .site-block { margin-bottom: 14px; }
+  .site-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin: 0 0 6px 4px;
+    letter-spacing: .04em;
+  }
+  .person-grid {
+    display: grid;
+    gap: 8px;
+  }
+  .person-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .person-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) {
+    .person-grid.cols-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 800px) {
+    .person-grid.cols-3,
+    .person-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .person-card {
     background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 120px;
+    max-height: 220px;
+    overflow: hidden;
   }
-  table.master {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-  table.master thead th {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: #334155;
-    color: #f8fafc;
-    font-size: 11px;
-    font-weight: 600;
-    text-align: left;
-    padding: 5px 8px;
-    border-right: 1px solid #475569;
-  }
-  table.master tbody td {
-    padding: 3px 8px;
+  .person-card.has-tickets { border-color: #94a3b8; }
+  .person-card .head {
+    padding: 6px 8px;
+    background: #f1f5f9;
     border-bottom: 1px solid #e2e8f0;
-    vertical-align: top;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .person-card .head .name {
+    font-weight: 700;
+    font-size: 13px;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  table.master tbody tr:hover { background: #f0fdf4; }
-  table.master tbody tr.site-row td {
-    background: #e2e8f0;
-    color: #334155;
+  .person-card .counts { display: flex; gap: 4px; flex-shrink: 0; }
+  .chip {
+    font-size: 10px;
     font-weight: 700;
-    font-size: 11px;
-    padding: 4px 8px;
-    letter-spacing: .03em;
+    padding: 1px 6px;
+    border-radius: 999px;
   }
-  table.master tbody tr.person-row td {
-    background: #f1f5f9;
-    font-weight: 600;
-    padding: 3px 8px;
+  .chip.inc { background: #dbeafe; color: #1d4ed8; }
+  .chip.task { background: #ffedd5; color: #c2410c; }
+  .chip.zero { background: #e2e8f0; color: #64748b; }
+  .ticket-list {
+    overflow-y: auto;
+    flex: 1;
+    padding: 2px 0;
+  }
+  .ticket-list table {
+    width: 100%;
+    border-collapse: collapse;
     font-size: 11px;
   }
-  table.master tbody tr.ticket-row:nth-child(even) { background: #fafafa; }
-  table.master tbody tr.ticket-row.zero-person { opacity: .55; }
-  table.master a { color: #0369a1; text-decoration: none; font-weight: 600; }
-  table.master a:hover { text-decoration: underline; }
-  .type-inc { color: #1d4ed8; font-weight: 600; }
-  .type-task { color: #c2410c; font-weight: 600; }
-  .col-site { width: 48px; }
-  .col-name { width: 108px; }
-  .col-num { width: 108px; }
-  .col-type { width: 52px; }
-  .col-state { width: 100px; }
-  .col-time { width: 108px; white-space: nowrap; }
-  .col-desc { width: auto; }
+  .ticket-list td {
+    padding: 3px 6px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+  .ticket-list tr:last-child td { border-bottom: none; }
+  .ticket-list a { color: #0369a1; font-weight: 600; text-decoration: none; }
+  .ticket-list a:hover { text-decoration: underline; }
+  .ticket-list .t-inc { color: #1d4ed8; font-weight: 600; }
+  .ticket-list .t-task { color: #c2410c; font-weight: 600; }
+  .ticket-list .desc {
+    color: #64748b;
+    max-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .empty-slot {
+    padding: 10px 8px;
+    color: #94a3b8;
+    text-align: center;
+    font-size: 11px;
+  }
   .err {
-    margin: 12px;
     background: #fef2f2;
     color: #b91c1c;
     padding: 10px 12px;
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  .foot-note {
-    padding: 6px 12px 12px;
-    font-size: 11px;
-    color: #64748b;
+    border-radius: 8px;
+    margin-bottom: 8px;
   }
 </style>
 </head>
@@ -136,19 +172,22 @@
     <h1>团队未关工单</h1>
     <div class="stats">
       <span>总计<b id="sumAll">—</b></span>
-      <span>INC<b id="sumInc" style="color:#93c5fd">—</b></span>
-      <span>Task<b id="sumTask" style="color:#fdba74">—</b></span>
-      <span>有单人数<b id="sumPeople">—</b></span>
+      <span>INC<b id="sumInc">—</b></span>
+      <span>Task<b id="sumTask">—</b></span>
+      <span>有单<b id="sumPeople">—</b>人</span>
     </div>
     <div class="updated" id="updatedLine">加载中…</div>
   </header>
   <div class="toolbar">
-    <input type="search" id="searchBox" placeholder="搜索站点 / 姓名 / 单号 / 描述…" autocomplete="off">
-    <label><input type="checkbox" id="hideEmpty" checked> 隐藏无未关单的人</label>
-    <label><input type="checkbox" id="compactSite"> 合并站点标题（更省行高）</label>
+    <input type="search" id="searchBox" placeholder="搜索姓名、单号…" autocomplete="off">
+    <label><input type="checkbox" id="hideEmpty" checked> 隐藏无未关单</label>
+    <div class="cols-btn">
+      <span style="color:#64748b">每行</span>
+      <button type="button" id="btnCols3" class="">3 列</button>
+      <button type="button" id="btnCols4" class="active">4 列</button>
+    </div>
   </div>
   <div id="errorBox" class="err" style="display:none"></div>
-  <div class="table-wrap" id="tableWrap"></div>
-  <p class="foot-note">创建时间为北京时间 · 点击单号打开 ServiceNow</p>
+  <div id="content"></div>
 </body>
 </html>

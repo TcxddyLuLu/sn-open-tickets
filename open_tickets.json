@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30 14:52",
-  "total_open": 31,
+  "updated_at": "2026-11-30 16:10",
+  "total_open": 32,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -30,24 +30,16 @@
       "employee_id": "AZho63",
       "employee_name": "Alan Zhong",
       "open_incident_count": 1,
-      "open_task_count": 1,
-      "open_total": 2,
+      "open_task_count": 0,
+      "open_total": 1,
       "tickets": [
         {
           "ticket_number": "INC9184924",
           "ticket_type": "incident",
-          "state": "Work In Progress",
+          "state": "On Hold",
           "created_at": "2026-11-30 03:13",
           "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-5F-DRIBBLE (CHN.SH.GCHQ.YJL.5F.DRIBBLE(7)) : Con",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184924"
-        },
-        {
-          "ticket_number": "TASK4992347",
-          "ticket_type": "task",
-          "state": "Work in Progress",
-          "created_at": "2026-11-30 01:48",
-          "short_description": "HW Reimage Request",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992347"
         }
       ]
     },
@@ -95,8 +87,8 @@
       "employee_id": "L31",
       "employee_name": "Lee Li",
       "open_incident_count": 0,
-      "open_task_count": 2,
-      "open_total": 2,
+      "open_task_count": 3,
+      "open_total": 3,
       "tickets": [
         {
           "ticket_number": "TASK4987505",
@@ -113,6 +105,14 @@
           "created_at": "2026-11-24 07:19",
           "short_description": "Event Support",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4987506"
+        },
+        {
+          "ticket_number": "TASK4992423",
+          "ticket_type": "task",
+          "state": "Pending",
+          "created_at": "2026-11-30 05:13",
+          "short_description": "standard for : s.RPAtechops.bot19p GID",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992423"
         }
       ]
     },
@@ -160,27 +160,10 @@
     {
       "employee_id": "AXu72",
       "employee_name": "Alex Xu",
-      "open_incident_count": 2,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 2,
-      "tickets": [
-        {
-          "ticket_number": "INC9176750",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-11-27 00:43",
-          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-9F-Zoom Cart : Zoom room is offline",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9176750"
-        },
-        {
-          "ticket_number": "INC9176907",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-11-27 02:12",
-          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-9F-Zoom Cart : Zoom room is offline",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9176907"
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "YWa456",
@@ -255,20 +238,20 @@
       "open_total": 2,
       "tickets": [
         {
-          "ticket_number": "TASK4905976",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-09-08 14:43",
-          "short_description": "Source Request Items",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4905976"
-        },
-        {
           "ticket_number": "TASK4990260",
           "ticket_type": "task",
           "state": "Pending",
           "created_at": "2026-11-26 05:08",
           "short_description": "standard for : s.RPAtechops.bot19p GID",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4990260"
+        },
+        {
+          "ticket_number": "TASK4992385",
+          "ticket_type": "task",
+          "state": "Pending",
+          "created_at": "2026-11-30 03:31",
+          "short_description": "Pre-meeting Support",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992385"
         }
       ]
     },
@@ -356,10 +339,35 @@
     {
       "employee_id": "XZh302",
       "employee_name": "Xinyu Zhang",
-      "open_incident_count": 0,
+      "open_incident_count": 3,
       "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_total": 3,
+      "tickets": [
+        {
+          "ticket_number": "INC9185469",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-11-30 07:06",
+          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in- 3B/shipping",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9185469"
+        },
+        {
+          "ticket_number": "INC9185473",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-11-30 07:07",
+          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in- 3B/shipping",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9185473"
+        },
+        {
+          "ticket_number": "INC9185477",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-11-30 07:09",
+          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in- 3B/shipping",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9185477"
+        }
+      ]
     },
     {
       "employee_id": "FL22",

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>团队未关工单</title>
-<script src="open-tickets-app.js?v=9" defer></script>
+<script src="open-tickets-app.js?v=10" defer></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -185,6 +185,27 @@
     border-collapse: collapse;
     font-size: 12px;
   }
+  .ticket-list th {
+    padding: 4px 6px;
+    border-bottom: 1px solid #cbd5e1;
+    font-size: 10px;
+    font-weight: 700;
+    color: #475569;
+    text-align: left;
+    white-space: nowrap;
+    vertical-align: bottom;
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    box-shadow: 0 1px 0 #e2e8f0;
+  }
+  .ticket-list .col-type { width: 36px; }
+  .ticket-list .col-num { width: 88px; }
+  .ticket-list .col-state { width: 72px; }
+  .ticket-list .col-created { width: 72px; }
+  .ticket-list .col-sla { width: 88px; max-width: 88px; }
+  .ticket-list .col-desc { width: auto; }
   .ticket-list td {
     padding: 3px 6px;
     border-bottom: 1px solid #f1f5f9;

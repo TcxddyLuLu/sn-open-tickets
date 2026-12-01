@@ -104,6 +104,15 @@ function stateClass(state) {
   return MUTED_STATES.has(s) ? '' : ' state-hot';
 }
 
+const TICKET_TABLE_HEAD = `<thead><tr class="col-head">
+  <th class="col-type" scope="col"></th>
+  <th class="col-num" scope="col">Ticket</th>
+  <th class="col-state" scope="col">Status</th>
+  <th class="col-created" scope="col">Created Time</th>
+  <th class="col-sla" scope="col">SLA Time Left</th>
+  <th class="col-desc" scope="col">Short Description</th>
+</tr></thead>`;
+
 function ticketRows(tickets) {
   if (!tickets.length) {
     return '<div class="empty-slot">无未关单</div>';
@@ -129,7 +138,7 @@ function ticketRows(tickets) {
       </tr>`;
     })
     .join('');
-  return `<div class="ticket-list"><table><tbody>${rows}</tbody></table></div>`;
+  return `<div class="ticket-list"><table>${TICKET_TABLE_HEAD}<tbody>${rows}</tbody></table></div>`;
 }
 
 function personCard(emp) {

@@ -274,8 +274,16 @@ async function pollOpenTicketsRefresh() {
     const data = await resp.json();
     if (data.running) {
       const sec = data.elapsed_sec || 0;
-      const eta = sec >= 300 ? '（Databricks 较慢，最多约 15 分钟）' : '（预计 3–10 分钟）';
-      setRefreshStatus(`正在查询并推送… ${sec}s${eta}`);
+      const min = Math.floor(sec / 60);
+      const rem = sec % 60;
+      const clock = min > 0 ? `${min} 分 ${rem} 秒` : `${sec} 秒`;
+      let eta =
+        sec >= 1200 || data.stale
+          ? '（已超过 20 分钟，可能卡住；可刷新页面或等待超时）'
+          : sec >= 300
+            ? '（Databricks 较慢，通常 3–15 分钟）'
+            : '（预计 3–10 分钟）';
+      setRefreshStatus(`正在查询并推送… ${clock}${eta}`);
       return;
     }
     clearInterval(refreshPollTimer);

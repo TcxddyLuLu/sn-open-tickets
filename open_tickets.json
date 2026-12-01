@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01 14:55",
-  "total_open": 34,
+  "updated_at": "2026-12-01 15:42",
+  "total_open": 32,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -196,10 +196,20 @@
     {
       "employee_id": "AXu72",
       "employee_name": "Alex Xu",
-      "open_incident_count": 0,
+      "open_incident_count": 1,
       "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_total": 1,
+      "tickets": [
+        {
+          "ticket_number": "INC9189448",
+          "ticket_type": "incident",
+          "state": "On Hold",
+          "created_at": "2026-12-01 14:13",
+          "short_description": "[Alert] NikePrinter issue - Error, Offline",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9189448",
+          "business_time_left": null
+        }
+      ]
     },
     {
       "employee_id": "YWa456",
@@ -308,19 +318,10 @@
     {
       "employee_id": "VCHE11",
       "employee_name": "Vance Chen",
-      "open_incident_count": 1,
+      "open_incident_count": 0,
       "open_task_count": 1,
-      "open_total": 2,
+      "open_total": 1,
       "tickets": [
-        {
-          "ticket_number": "INC9188523",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 09:24",
-          "short_description": "[Alert]-[External] [Alert] TWN.TP.PMO.14F.FORWARD (TWN.TP.PMO.14F.FORWARD (4)) : Cont",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188523",
-          "business_time_left": null
-        },
         {
           "ticket_number": "TASK4974763",
           "ticket_type": "task",
@@ -335,20 +336,10 @@
     {
       "employee_id": "YWei29",
       "employee_name": "Roy Wei",
-      "open_incident_count": 1,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "INC9188888",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 11:22",
-          "short_description": "[Alert]-[External] [Alert] TWN.TP.PMO.14F.FORWARD (TWN.TP.PMO.14F.FORWARD (4)) : Cont",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188888",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "LXIAN2",
@@ -364,7 +355,7 @@
           "created_at": "2026-12-01 10:26",
           "short_description": "Standard for : Yvan Wang",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4993776",
-          "business_time_left": "2 Days 21 Hours 9 Minutes"
+          "business_time_left": "2 Days 19 Hours 57 Minutes"
         }
       ]
     },
@@ -387,20 +378,10 @@
     {
       "employee_id": "DCha49",
       "employee_name": "Dom Chang",
-      "open_incident_count": 1,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "INC9183150",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-11-29 16:58",
-          "short_description": " SOAR-480296 Unrepairable Malware - LN1VP0W53568CB - Reimage Required",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9183150",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "PWan61",
@@ -537,15 +518,6 @@
           "business_time_left": "2 Days 23 Hours 56 Minutes"
         },
         {
-          "ticket_number": "TASK4986020",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-23 09:20",
-          "short_description": "New Hire Standard IT Asset",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4986020",
-          "business_time_left": "3 Days"
-        },
-        {
           "ticket_number": "TASK4986097",
           "ticket_type": "task",
           "state": "Pending",
@@ -582,13 +554,22 @@
           "business_time_left": "3 Days"
         },
         {
-          "ticket_number": "TASK4992372",
+          "ticket_number": "TASK4993992",
           "ticket_type": "task",
           "state": "Pending",
-          "created_at": "2026-11-30 11:01",
+          "created_at": "2026-12-01 14:30",
           "short_description": "New Hire Standard IT Asset",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992372",
-          "business_time_left": "3 Days"
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4993992",
+          "business_time_left": "2 Days 23 Hours 37 Minutes"
+        },
+        {
+          "ticket_number": "TASK4993993",
+          "ticket_type": "task",
+          "state": "Pending",
+          "created_at": "2026-12-01 14:35",
+          "short_description": "New Hire Standard IT Asset",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4993993",
+          "business_time_left": "2 Days 23 Hours 39 Minutes"
         }
       ]
     },

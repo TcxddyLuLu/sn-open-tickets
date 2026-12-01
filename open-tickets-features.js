@@ -26,7 +26,16 @@ function summarize(data) {
   document.getElementById('sumInc').textContent = inc;
   document.getElementById('sumTask').textContent = task;
   document.getElementById('sumPeople').textContent = people;
-  document.getElementById('updatedLine').textContent = `更新 ${data.updated_at || '—'} CST`;
+  const ts = (data.updated_at && String(data.updated_at).trim()) || '—';
+  const timeEl = document.getElementById('updatedAtTime');
+  if (timeEl) timeEl.textContent = ts;
+  const box = document.getElementById('updatedLine');
+  if (box) {
+    box.title =
+      ts !== '—'
+        ? `未关工单在 ${ts}（CST）从 Databricks 查询完成并发布到本页`
+        : '暂无发布时间（请稍后刷新或等待自动更新）';
+  }
 }
 
 function orderEmployees(employees, roster) {

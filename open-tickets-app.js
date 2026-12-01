@@ -38,7 +38,15 @@ function summarize(data) {
   set('sumInc', inc);
   set('sumTask', task);
   set('sumPeople', people);
-  set('updatedLine', `更新 ${data.updated_at || '—'} CST`);
+  const ts = (data.updated_at && String(data.updated_at).trim()) || '—';
+  set('updatedAtTime', ts);
+  const box = el('updatedLine');
+  if (box) {
+    box.title =
+      ts !== '—'
+        ? `未关工单在 ${ts}（CST）从 Databricks 查询完成并发布到本页`
+        : '暂无发布时间（请稍后刷新或等待自动更新）';
+  }
 }
 
 function emptyEmployee(rosterName, employeeId) {

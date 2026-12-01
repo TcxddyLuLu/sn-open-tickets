@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01 10:21",
-  "total_open": 79,
+  "updated_at": "2026-12-01 11:01",
+  "total_open": 54,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -29,9 +29,9 @@
     {
       "employee_id": "AZho63",
       "employee_name": "Alan Zhong",
-      "open_incident_count": 42,
+      "open_incident_count": 18,
       "open_task_count": 0,
-      "open_total": 42,
+      "open_total": 18,
       "tickets": [
         {
           "ticket_number": "INC9184924",
@@ -40,60 +40,6 @@
           "created_at": "2026-11-30 03:13",
           "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-5F-DRIBBLE (CHN.SH.GCHQ.YJL.5F.DRIBBLE(7)) : Con",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184924",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9186207",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 10:19",
-          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-4F-FAST BREAK (CHN.SH.GCHQ.YJL.4F.FAST BREAK(4))",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9186207",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188554",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:37",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188554",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188550",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:37",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188550",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188551",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:37",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188551",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188552",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:37",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188552",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188553",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:37",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188553",
           "business_time_left": null
         },
         {
@@ -248,168 +194,6 @@
           "short_description": "#COG26 #AV_Issue",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188575",
           "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188572",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188572",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188573",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188573",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188574",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188574",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188571",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188571",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188570",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188570",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188567",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188567",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188568",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188568",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188569",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188569",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188566",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188566",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188563",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188563",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188564",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188564",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188565",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188565",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188562",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188562",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188561",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188561",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188557",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188557",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188558",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188558",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188559",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188559",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9188556",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 01:38",
-          "short_description": "#COG26 #AV_Issue",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188556",
-          "business_time_left": null
         }
       ]
     },
@@ -466,9 +250,9 @@
     {
       "employee_id": "L31",
       "employee_name": "Lee Li",
-      "open_incident_count": 1,
+      "open_incident_count": 2,
       "open_task_count": 3,
-      "open_total": 4,
+      "open_total": 5,
       "tickets": [
         {
           "ticket_number": "INC9186161",
@@ -477,6 +261,15 @@
           "created_at": "2026-11-30 10:04",
           "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-4F-FREE THROW (CHN.SH.GCHQ.YJL.4F.FREE THROW(4))",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9186161",
+          "business_time_left": null
+        },
+        {
+          "ticket_number": "INC9186207",
+          "ticket_type": "incident",
+          "state": "On Hold",
+          "created_at": "2026-11-30 10:19",
+          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-4F-FAST BREAK (CHN.SH.GCHQ.YJL.4F.FAST BREAK(4))",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9186207",
           "business_time_left": null
         },
         {
@@ -511,19 +304,10 @@
     {
       "employee_id": "RJu1",
       "employee_name": "Rory Ju",
-      "open_incident_count": 1,
+      "open_incident_count": 0,
       "open_task_count": 4,
-      "open_total": 5,
+      "open_total": 4,
       "tickets": [
-        {
-          "ticket_number": "INC9188659",
-          "ticket_type": "incident",
-          "state": "Assigned",
-          "created_at": "2026-12-01 01:59",
-          "short_description": "#GC Kiosk #Mobile Device #iPhone #Unable to authenticate",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188659",
-          "business_time_left": null
-        },
         {
           "ticket_number": "TASK4981846",
           "ticket_type": "task",
@@ -696,19 +480,9 @@
       "employee_id": "YWei29",
       "employee_name": "Roy Wei",
       "open_incident_count": 0,
-      "open_task_count": 1,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "TASK4992621",
-          "ticket_type": "task",
-          "state": "Work in Progress",
-          "created_at": "2026-11-30 09:28",
-          "short_description": "Assist to add TWN Tp SMO meeting room on outlook.",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992621",
-          "business_time_left": "2 Days 8 Hours 10 Minutes"
-        }
-      ]
+      "open_task_count": 0,
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "LXIAN2",

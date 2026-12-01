@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30 17:19",
-  "total_open": 32,
+  "updated_at": "2026-12-01 08:58",
+  "total_open": 33,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -29,9 +29,9 @@
     {
       "employee_id": "AZho63",
       "employee_name": "Alan Zhong",
-      "open_incident_count": 1,
+      "open_incident_count": 2,
       "open_task_count": 0,
-      "open_total": 1,
+      "open_total": 2,
       "tickets": [
         {
           "ticket_number": "INC9184924",
@@ -40,6 +40,14 @@
           "created_at": "2026-11-30 03:13",
           "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-5F-DRIBBLE (CHN.SH.GCHQ.YJL.5F.DRIBBLE(7)) : Con",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9184924"
+        },
+        {
+          "ticket_number": "INC9186057",
+          "ticket_type": "incident",
+          "state": "On Hold",
+          "created_at": "2026-11-30 09:27",
+          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-8F-PUSH PASS (CHN.SH.GCHQ.YJL.8F.PUSH PASS(4)) :",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9186057"
         }
       ]
     },
@@ -47,9 +55,18 @@
       "employee_id": "JDen4",
       "employee_name": "Junfeng Deng",
       "open_incident_count": 0,
-      "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_task_count": 1,
+      "open_total": 1,
+      "tickets": [
+        {
+          "ticket_number": "TASK4993014",
+          "ticket_type": "task",
+          "state": "Pending",
+          "created_at": "2026-11-30 16:59",
+          "short_description": "Standard for : Cassandra Bohde",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4993014"
+        }
+      ]
     },
     {
       "employee_id": "HTan3",
@@ -284,9 +301,18 @@
       "employee_id": "YWei29",
       "employee_name": "Roy Wei",
       "open_incident_count": 0,
-      "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_task_count": 1,
+      "open_total": 1,
+      "tickets": [
+        {
+          "ticket_number": "TASK4992621",
+          "ticket_type": "task",
+          "state": "Work in Progress",
+          "created_at": "2026-11-30 09:28",
+          "short_description": "Assist to add TWN Tp SMO meeting room on outlook.",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4992621"
+        }
+      ]
     },
     {
       "employee_id": "LXIAN2",
@@ -315,10 +341,19 @@
     {
       "employee_id": "DCha49",
       "employee_name": "Dom Chang",
-      "open_incident_count": 0,
+      "open_incident_count": 1,
       "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_total": 1,
+      "tickets": [
+        {
+          "ticket_number": "INC9183150",
+          "ticket_type": "incident",
+          "state": "On Hold",
+          "created_at": "2026-11-29 08:58",
+          "short_description": " SOAR-480296 Unrepairable Malware - LN1VP0W53568CB - Reimage Required",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9183150"
+        }
+      ]
     },
     {
       "employee_id": "PWan61",
@@ -339,35 +374,10 @@
     {
       "employee_id": "XZh302",
       "employee_name": "Xinyu Zhang",
-      "open_incident_count": 3,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 3,
-      "tickets": [
-        {
-          "ticket_number": "INC9185469",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 07:06",
-          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in- 3B/shipping",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9185469"
-        },
-        {
-          "ticket_number": "INC9185473",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 07:07",
-          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in- 3B/shipping",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9185473"
-        },
-        {
-          "ticket_number": "INC9185477",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-11-30 07:09",
-          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in- 3B/shipping",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9185477"
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "FL22",

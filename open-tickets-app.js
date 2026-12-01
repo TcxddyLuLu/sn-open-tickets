@@ -107,11 +107,16 @@ function ticketRows(tickets) {
         ? `<a href="${esc(t.snow_url)}" target="_blank" rel="noopener">${esc(t.ticket_number)}</a>`
         : esc(t.ticket_number);
       const stCls = stateClass(t.state);
+      const sla =
+        t.ticket_type === 'task' && t.business_time_left
+          ? `<td class="sla" title="Business Time Left">${esc(t.business_time_left)}</td>`
+          : '<td class="sla empty"></td>';
       return `<tr>
-        <td class="${typCls}" style="width:40px">${TYPE_LABEL[t.ticket_type] || ''}</td>
-        <td style="width:96px">${num}</td>
-        <td class="state${stCls}" style="width:80px;white-space:nowrap">${esc(t.state)}</td>
-        <td style="width:76px;white-space:nowrap">${esc(t.created_at)}</td>
+        <td class="${typCls}" style="width:36px">${TYPE_LABEL[t.ticket_type] || ''}</td>
+        <td style="width:88px">${num}</td>
+        <td class="state${stCls}" style="width:72px;white-space:nowrap">${esc(t.state)}</td>
+        <td style="width:72px;white-space:nowrap">${esc(t.created_at)}</td>
+        ${sla}
         <td class="desc" title="${esc(t.short_description || '')}">${esc(t.short_description || '')}</td>
       </tr>`;
     })

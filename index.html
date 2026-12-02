@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>团队未关工单</title>
-<script src="open-tickets-app.js?v=11" defer></script>
+<script src="open-tickets-app.js?v=12" defer></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -126,6 +126,35 @@
     margin: 0 0 6px 4px;
     letter-spacing: .04em;
   }
+  .active-tickets-block {
+    margin-bottom: 12px;
+  }
+  .active-tickets-title {
+    color: #b45309;
+  }
+  .active-tickets-title .active-count {
+    font-size: 12px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-left: 6px;
+  }
+  .active-tickets-card {
+    max-height: 300px;
+    border-color: #fcd34d;
+    box-shadow: 0 0 0 1px #fde68a inset;
+  }
+  .ticket-list .assignee {
+    font-weight: 600;
+    color: #334155;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ticket-list .col-assignee { width: 100px; max-width: 100px; }
   .person-grid {
     display: grid;
     gap: 8px;

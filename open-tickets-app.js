@@ -99,9 +99,40 @@ function orderEmployees(employees, roster, rosterIndex) {
 
 const MUTED_STATES = new Set(['on hold', 'pending']);
 
+function isMutedState(state) {
+  return MUTED_STATES.has(String(state || '').trim().toLowerCase());
+}
+
 function stateClass(state) {
-  const s = String(state || '').trim().toLowerCase();
-  return MUTED_STATES.has(s) ? '' : ' state-hot';
+  return isMutedState(state) ? '' : ' state-hot';
+}
+
+function employeesRosterView(employees) {
+  return (employees || []).map((emp) => {
+    const muted = (emp.tickets || []).filter((t) => isMutedState(t.state));
+    const inc = muted.filter((t) => t.ticket_type === 'incident').length;
+    const task = muted.filter((t) => t.ticket_type === 'task').length;
+    return {
+      ...emp,
+      tickets: muted,
+      open_incident_count: inc,
+      open_task_count: task,
+      open_total: muted.length,
+    };
+  });
+}
+
+function collectActiveTickets(employees) {
+  const out = [];
+  for (const emp of employees || []) {
+    for (const t of emp.tickets || []) {
+      if (!isMutedState(t.state)) {
+        out.push({ ...t, assignee_name: emp.employee_name });
+      }
+    }
+  }
+  out.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
+  return out;
 }
 
 const TICKET_TABLE_HEAD = `<thead><tr class="col-head">
@@ -113,7 +144,17 @@ const TICKET_TABLE_HEAD = `<thead><tr class="col-head">
   <th class="col-desc" scope="col">Short Description</th>
 </tr></thead>`;
 
-function ticketRows(tickets) {
+const ACTIVE_TABLE_HEAD = `<thead><tr class="col-head">
+  <th class="col-type" scope="col"></th>
+  <th class="col-assignee" scope="col">Assignee</th>
+  <th class="col-num" scope="col">Ticket</th>
+  <th class="col-state" scope="col">Status</th>
+  <th class="col-created" scope="col">Created Time</th>
+  <th class="col-sla" scope="col">SLA Time Left</th>
+  <th class="col-desc" scope="col">Short Description</th>
+</tr></thead>`;
+
+function ticketRows(tickets, { withAssignee = false } = {}) {
   if (!tickets.length) {
     return '<div class="empty-slot">无未关单</div>';
   }
@@ -128,8 +169,12 @@ function ticketRows(tickets) {
         t.ticket_type === 'task' && t.business_time_left
           ? `<td class="sla" title="Business Time Left">${esc(t.business_time_left)}</td>`
           : '<td class="sla empty"></td>';
+      const assigneeCell = withAssignee
+        ? `<td class="assignee" title="${esc(t.assignee_name || '')}">${esc(t.assignee_name || '')}</td>`
+        : '';
       return `<tr>
         <td class="${typCls}" style="width:36px">${TYPE_LABEL[t.ticket_type] || ''}</td>
+        ${assigneeCell}
         <td style="width:88px">${num}</td>
         <td class="state${stCls}" style="width:72px;white-space:nowrap">${esc(t.state)}</td>
         <td style="width:72px;white-space:nowrap">${esc(t.created_at)}</td>
@@ -138,7 +183,33 @@ function ticketRows(tickets) {
       </tr>`;
     })
     .join('');
-  return `<div class="ticket-list"><table>${TICKET_TABLE_HEAD}<tbody>${rows}</tbody></table></div>`;
+  const head = withAssignee ? ACTIVE_TABLE_HEAD : TICKET_TABLE_HEAD;
+  return `<div class="ticket-list"><table>${head}<tbody>${rows}</tbody></table></div>`;
+}
+
+function activeTicketsPanel(tickets) {
+  const total = tickets.length;
+  const inc = tickets.filter((t) => t.ticket_type === 'incident').length;
+  const task = tickets.filter((t) => t.ticket_type === 'task').length;
+  const chips = `<span class="chip inc">INC-${inc}</span><span class="chip task">TASK-${task}</span>`;
+  const search = tickets
+    .map((t) => `${t.assignee_name} ${t.ticket_number} ${t.state}`)
+    .join(' ')
+    .toLowerCase();
+  const body =
+    total > 0
+      ? ticketRows(tickets, { withAssignee: true })
+      : '<div class="empty-slot">当前无进行中（非 Pending / On Hold）工单</div>';
+  return `<section class="site-block active-tickets-block">
+    <div class="site-title active-tickets-title">进行中 · 非 Pending / On Hold <span class="active-count">${total}</span></div>
+    <article class="person-card active-tickets-card${total ? ' has-tickets' : ''}" data-total="${total}" data-search="${esc(search)}">
+      <div class="head">
+        <div class="name">汇总</div>
+        <div class="counts">${chips}</div>
+      </div>
+      ${body}
+    </article>
+  </section>`;
 }
 
 function personCard(emp) {
@@ -209,11 +280,13 @@ async function fetchPageData() {
 function renderPage({ data, roster, rosterIndex }) {
   lastUpdatedAt = data.updated_at || '';
   summarize(data);
-  const blocks = orderEmployees(data.employees || [], roster, rosterIndex);
+  const rosterView = employeesRosterView(data.employees || []);
+  const activeTickets = collectActiveTickets(data.employees || []);
+  const blocks = orderEmployees(rosterView, roster, rosterIndex);
   const cols = Number(localStorage.getItem(COLS_KEY)) === 3 ? 3 : 4;
   const content = el('content');
   if (!content) throw new Error('页面结构异常，请强刷缓存 (Ctrl+F5)');
-  content.innerHTML = renderBlocks(blocks, cols);
+  content.innerHTML = activeTicketsPanel(activeTickets) + renderBlocks(blocks, cols);
   setCols(cols);
   applyFilters();
   const box = el('errorBox');

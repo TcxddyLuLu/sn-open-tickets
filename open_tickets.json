@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01 17:48",
-  "total_open": 36,
+  "updated_at": "2026-12-02 09:00",
+  "total_open": 33,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -49,7 +49,7 @@
           "created_at": "2026-12-01 15:46",
           "short_description": "HW Reimage Request",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4994046",
-          "business_time_left": "2 Days 23 Hours 59 Minutes"
+          "business_time_left": "2 Days 18 Hours 45 Minutes"
         }
       ]
     },
@@ -405,20 +405,10 @@
     {
       "employee_id": "DCha49",
       "employee_name": "Dom Chang",
-      "open_incident_count": 1,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "INC9189817",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-01 16:35",
-          "short_description": "#GC #Business Application #XpDS #Unable to sign in - FW/PP",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9189817",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "PWan61",
@@ -439,29 +429,10 @@
     {
       "employee_id": "XZh302",
       "employee_name": "Xinyu Zhang",
-      "open_incident_count": 2,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 2,
-      "tickets": [
-        {
-          "ticket_number": "INC9189733",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-01 15:59",
-          "short_description": "#GC #Printing #Label Printer #110Xi4#Print quality poor-AP/PP",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9189733",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9189751",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-01 16:05",
-          "short_description": "#GC #CLC Device #Scanner # Battery failure FW/VNA",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9189751",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "FL22",
@@ -506,19 +477,10 @@
     {
       "employee_id": "HZh8",
       "employee_name": "Hooxi Zhu",
-      "open_incident_count": 1,
-      "open_task_count": 3,
+      "open_incident_count": 0,
+      "open_task_count": 4,
       "open_total": 4,
       "tickets": [
-        {
-          "ticket_number": "INC9188961",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-01 11:54",
-          "short_description": "#GC #Meeting Room #Hardware #The screen broken",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9188961",
-          "business_time_left": null
-        },
         {
           "ticket_number": "TASK4987621",
           "ticket_type": "task",
@@ -545,6 +507,15 @@
           "short_description": "[VIP]Event Support",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4991203",
           "business_time_left": "2 Days 23 Hours 59 Minutes"
+        },
+        {
+          "ticket_number": "TASK4995306",
+          "ticket_type": "task",
+          "state": "Open",
+          "created_at": "2026-12-02 08:16",
+          "short_description": "Shanghai Campus – Daily Health Check – 2026-12-02",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4995306",
+          "business_time_left": "3 Days"
         }
       ]
     },

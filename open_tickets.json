@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03 15:00",
-  "total_open": 21,
+  "updated_at": "2026-12-03 16:00",
+  "total_open": 23,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -204,19 +204,9 @@
       "employee_id": "KChu17",
       "employee_name": "Kenneth Chung",
       "open_incident_count": 0,
-      "open_task_count": 1,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "TASK4996927",
-          "ticket_type": "task",
-          "state": "Work in Progress",
-          "created_at": "2026-12-03 11:08",
-          "short_description": "Pre-meeting Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4996927",
-          "business_time_left": "2 Days 21 Hours 7 Minutes"
-        }
-      ]
+      "open_task_count": 0,
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "ALan2",
@@ -298,10 +288,38 @@
     {
       "employee_id": "HZhu8",
       "employee_name": "Hao Zhu",
-      "open_incident_count": 0,
+      "open_incident_count": 3,
       "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_total": 3,
+      "tickets": [
+        {
+          "ticket_number": "INC9196597",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-12-03 15:12",
+          "short_description": "#GC #Printing #Label Printer #Print quality poor 3B PP",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9196597",
+          "business_time_left": null
+        },
+        {
+          "ticket_number": "INC9196611",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-12-03 15:15",
+          "short_description": "#GC #Business Application #XpDS #Unable to sign in AP",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9196611",
+          "business_time_left": null
+        },
+        {
+          "ticket_number": "INC9196615",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-12-03 15:16",
+          "short_description": "#GC #Client Platform# Thin Client #Unable to sign into WySE app AP PP",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9196615",
+          "business_time_left": null
+        }
+      ]
     },
     {
       "employee_id": "DCha49",

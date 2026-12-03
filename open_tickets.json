@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02 17:48",
-  "total_open": 33,
+  "updated_at": "2026-12-03 08:58",
+  "total_open": 24,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -116,9 +116,9 @@
     {
       "employee_id": "L31",
       "employee_name": "Lee Li",
-      "open_incident_count": 3,
-      "open_task_count": 2,
-      "open_total": 5,
+      "open_incident_count": 2,
+      "open_task_count": 0,
+      "open_total": 2,
       "tickets": [
         {
           "ticket_number": "INC9186161",
@@ -130,40 +130,13 @@
           "business_time_left": null
         },
         {
-          "ticket_number": "INC9186207",
+          "ticket_number": "INC9193623",
           "ticket_type": "incident",
           "state": "On Hold",
-          "created_at": "2026-11-30 18:19",
-          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-4F-FAST BREAK (CHN.SH.GCHQ.YJL.4F.FAST BREAK(4))",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9186207",
+          "created_at": "2026-12-02 17:21",
+          "short_description": "[Alert]-[External] [Alert] CN-SH-YJL-3F-\"V\" CUT (CHN.SH.GCHQ.YJL.3F.\"V\" CUT (10)) : Zoom room is offline",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9193623",
           "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9192547",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-02 10:04",
-          "short_description": "#GC #Peripheral #Meeting Room #YJL 5F CUT Meeting Room Panel Displays Error",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9192547",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "TASK4987505",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-24 15:18",
-          "short_description": "Event Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4987505",
-          "business_time_left": "2 Days 23 Hours 56 Minutes"
-        },
-        {
-          "ticket_number": "TASK4987506",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-24 15:19",
-          "short_description": "Event Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4987506",
-          "business_time_left": "2 Days 23 Hours 56 Minutes"
         }
       ]
     },
@@ -207,9 +180,19 @@
       "employee_id": "AXu72",
       "employee_name": "Alex Xu",
       "open_incident_count": 0,
-      "open_task_count": 0,
-      "open_total": 0,
-      "tickets": []
+      "open_task_count": 1,
+      "open_total": 1,
+      "tickets": [
+        {
+          "ticket_number": "TASK4995591",
+          "ticket_type": "task",
+          "state": "Pending",
+          "created_at": "2026-12-02 15:18",
+          "short_description": "standard for : s.RPAtechops.bot19p GID",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4995591",
+          "business_time_left": "2 Days 21 Hours 28 Minutes"
+        }
+      ]
     },
     {
       "employee_id": "YWa456",
@@ -283,20 +266,10 @@
     {
       "employee_id": "KOuYan",
       "employee_name": "Karen Ou Yang",
-      "open_incident_count": 1,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "INC9193554",
-          "ticket_type": "incident",
-          "state": "On Hold",
-          "created_at": "2026-12-02 17:02",
-          "short_description": "#COG25 #Windows_OS_Issues Pop up need upgrade BIOS on laptop",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9193554",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "VCHE11",
@@ -328,19 +301,9 @@
       "employee_id": "LXIAN2",
       "employee_name": "liang Xiang",
       "open_incident_count": 0,
-      "open_task_count": 1,
-      "open_total": 1,
-      "tickets": [
-        {
-          "ticket_number": "TASK4993776",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-12-01 10:26",
-          "short_description": "Standard for : Yvan Wang",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4993776",
-          "business_time_left": "2 Days 19 Hours 57 Minutes"
-        }
-      ]
+      "open_task_count": 0,
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "JQIANG",
@@ -353,29 +316,10 @@
     {
       "employee_id": "HZhu8",
       "employee_name": "Hao Zhu",
-      "open_incident_count": 2,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 2,
-      "tickets": [
-        {
-          "ticket_number": "INC9193466",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-02 16:28",
-          "short_description": "#GC #Printing #A4 Printer #needs to be replaced with toner or cartridge AP VAS",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9193466",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9193468",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-02 16:29",
-          "short_description": "#GC #Business Application #Manhattan WMS #Unable to sign in 3B PP",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9193468",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "DCha49",
@@ -404,29 +348,10 @@
     {
       "employee_id": "XZh302",
       "employee_name": "Xinyu Zhang",
-      "open_incident_count": 2,
+      "open_incident_count": 0,
       "open_task_count": 0,
-      "open_total": 2,
-      "tickets": [
-        {
-          "ticket_number": "INC9193634",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-02 17:24",
-          "short_description": "#GC #Printing #A4 Print /Lexmark MS521/paper jam-AP/VAS",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9193634",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9193639",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-02 17:25",
-          "short_description": "#GC #Business Application #XpDS #Unable to sign in - fw/pp",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9193639",
-          "business_time_left": null
-        }
-      ]
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "FL22",
@@ -472,8 +397,8 @@
       "employee_id": "HZh8",
       "employee_name": "Hooxi Zhu",
       "open_incident_count": 0,
-      "open_task_count": 3,
-      "open_total": 3,
+      "open_task_count": 2,
+      "open_total": 2,
       "tickets": [
         {
           "ticket_number": "TASK4987621",
@@ -492,15 +417,6 @@
           "short_description": "Event Support",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4987623",
           "business_time_left": "2 Days 23 Hours 55 Minutes"
-        },
-        {
-          "ticket_number": "TASK4991203",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-27 12:02",
-          "short_description": "[VIP]Event Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4991203",
-          "business_time_left": "2 Days 23 Hours 59 Minutes"
         }
       ]
     },

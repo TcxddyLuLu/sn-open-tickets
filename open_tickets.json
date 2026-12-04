@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04 11:00",
-  "total_open": 22,
+  "updated_at": "2026-12-04 12:00",
+  "total_open": 20,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -225,35 +225,17 @@
     {
       "employee_id": "LXIAN2",
       "employee_name": "liang Xiang",
-      "open_incident_count": 3,
+      "open_incident_count": 1,
       "open_task_count": 0,
-      "open_total": 3,
+      "open_total": 1,
       "tickets": [
         {
-          "ticket_number": "INC9198952",
+          "ticket_number": "INC9199044",
           "ticket_type": "incident",
           "state": "Work In Progress",
-          "created_at": "2026-12-04 10:00",
-          "short_description": "#GC Kiosk #CLC Device #TC8000 #Device not responding",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9198952",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9198967",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-04 10:08",
-          "short_description": "#GC Kiosk #Printing #NikePrint #Unable to print",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9198967",
-          "business_time_left": null
-        },
-        {
-          "ticket_number": "INC9199007",
-          "ticket_type": "incident",
-          "state": "Work In Progress",
-          "created_at": "2026-12-04 10:28",
-          "short_description": "#GC #LC_Device - Label printer /ZT610 /no paper out - FWPP",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9199007",
+          "created_at": "2026-12-04 10:47",
+          "short_description": "#GC Kiosk #CLC Device #VC70 #Unable to connect WiFi",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9199044",
           "business_time_left": null
         }
       ]

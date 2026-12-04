@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04 10:09",
-  "total_open": 24,
+  "updated_at": "2026-12-04 11:00",
+  "total_open": 22,
   "employees": [
     {
       "employee_id": "BLiu60",
@@ -126,37 +126,9 @@
       "employee_id": "RJu1",
       "employee_name": "Rory Ju",
       "open_incident_count": 0,
-      "open_task_count": 3,
-      "open_total": 3,
-      "tickets": [
-        {
-          "ticket_number": "TASK4981860",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-18 08:37",
-          "short_description": "Event Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4981860",
-          "business_time_left": "2 Days 23 Hours 58 Minutes"
-        },
-        {
-          "ticket_number": "TASK4990220",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-26 11:32",
-          "short_description": "Event Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4990220",
-          "business_time_left": "2 Days 23 Hours 58 Minutes"
-        },
-        {
-          "ticket_number": "TASK4990222",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-11-26 11:37",
-          "short_description": "Event Support",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4990222",
-          "business_time_left": "2 Days 23 Hours 58 Minutes"
-        }
-      ]
+      "open_task_count": 0,
+      "open_total": 0,
+      "tickets": []
     },
     {
       "employee_id": "AXu72",
@@ -253,26 +225,35 @@
     {
       "employee_id": "LXIAN2",
       "employee_name": "liang Xiang",
-      "open_incident_count": 2,
+      "open_incident_count": 3,
       "open_task_count": 0,
-      "open_total": 2,
+      "open_total": 3,
       "tickets": [
         {
-          "ticket_number": "INC9198923",
+          "ticket_number": "INC9198952",
           "ticket_type": "incident",
           "state": "Work In Progress",
-          "created_at": "2026-12-04 09:44",
-          "short_description": "#GC Kiosk #CLC Device #VC70 #Unable to connect WiFi",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9198923",
+          "created_at": "2026-12-04 10:00",
+          "short_description": "#GC Kiosk #CLC Device #TC8000 #Device not responding",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9198952",
           "business_time_left": null
         },
         {
-          "ticket_number": "INC9198940",
+          "ticket_number": "INC9198967",
           "ticket_type": "incident",
           "state": "Work In Progress",
-          "created_at": "2026-12-04 09:54",
-          "short_description": "#GC #Printing #A4 Printer #Unable to print",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9198940",
+          "created_at": "2026-12-04 10:08",
+          "short_description": "#GC Kiosk #Printing #NikePrint #Unable to print",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9198967",
+          "business_time_left": null
+        },
+        {
+          "ticket_number": "INC9199007",
+          "ticket_type": "incident",
+          "state": "Work In Progress",
+          "created_at": "2026-12-04 10:28",
+          "short_description": "#GC #LC_Device - Label printer /ZT610 /no paper out - FWPP",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/incident.do%3Fsysparm_query%3Dnumber%3DINC9199007",
           "business_time_left": null
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 12:00",
+  "updated_at": "2026-12-04 13:00",
   "total_open": 20,
   "employees": [
     {
@@ -351,8 +351,8 @@
       "employee_id": "HZh8",
       "employee_name": "Hooxi Zhu",
       "open_incident_count": 0,
-      "open_task_count": 3,
-      "open_total": 3,
+      "open_task_count": 2,
+      "open_total": 2,
       "tickets": [
         {
           "ticket_number": "TASK4987621",
@@ -371,15 +371,6 @@
           "short_description": "Event Support",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4987623",
           "business_time_left": "2 Days 23 Hours 55 Minutes"
-        },
-        {
-          "ticket_number": "TASK4997038",
-          "ticket_type": "task",
-          "state": "Pending",
-          "created_at": "2026-12-03 14:34",
-          "short_description": "Standard for : Daisy Lv",
-          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4997038",
-          "business_time_left": "2 Days 21 Hours 42 Minutes"
         }
       ]
     },
@@ -387,8 +378,8 @@
       "employee_id": "PZh105",
       "employee_name": "Peter Zhang",
       "open_incident_count": 0,
-      "open_task_count": 8,
-      "open_total": 8,
+      "open_task_count": 9,
+      "open_total": 9,
       "tickets": [
         {
           "ticket_number": "TASK4941854",
@@ -461,6 +452,15 @@
           "short_description": "New Hire Standard IT Asset",
           "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4997181",
           "business_time_left": "2 Days 23 Hours 36 Minutes"
+        },
+        {
+          "ticket_number": "TASK4998250",
+          "ticket_type": "task",
+          "state": "Pending",
+          "created_at": "2026-12-04 11:05",
+          "short_description": "New Hire Standard IT Asset",
+          "snow_url": "https://niketech.service-now.com/now/nav/ui/classic/params/target/sc_task.do%3Fsysparm_query%3Dnumber%3DTASK4998250",
+          "business_time_left": "2 Days 23 Hours 10 Minutes"
         }
       ]
     },
